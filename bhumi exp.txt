@@ -1,0 +1,790 @@
+1.
+#include <stdio.h>
+
+// Function for Linear Search
+int linearSearch(int arr[], int n, int key) {
+    for (int i = 0; i < n; i++) {
+        if (arr[i] == key)
+            return i;  // return index if found
+    }
+    return -1;  // not found
+}
+
+// Function for Binary Search
+int binarySearch(int arr[], int n, int key) {
+    int low = 0, high = n - 1;
+    while (low <= high) {
+        int mid = (low + high) / 2;
+        if (arr[mid] == key)
+            return mid;  // found
+        else if (arr[mid] < key)
+            low = mid + 1;
+        else
+            high = mid - 1;
+    }
+    return -1;  // not found
+}
+
+int main() {
+    int choice, n, key, result;
+    int roll[50];
+
+    do {
+        printf("\n=== MENU ===\n");
+        printf("1. Linear Search (Unsorted Data)\n");
+        printf("2. Binary Search (Sorted Data)\n");
+        printf("3. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1:
+                printf("\nEnter number of students: ");
+                scanf("%d", &n);
+                printf("Enter roll numbers (unsorted):\n");
+                for (int i = 0; i < n; i++) {
+                    scanf("%d", &roll[i]);
+                }
+                printf("Enter roll number to search: ");
+                scanf("%d", &key);
+
+                result = linearSearch(roll, n, key);
+                if (result != -1)
+                    printf("Roll number %d attended the training program (found at position %d).\n", key, result + 1);
+                else
+                    printf("Roll number %d did NOT attend the training program.\n", key);
+                break;
+
+            case 2:
+                printf("\nEnter number of students: ");
+                scanf("%d", &n);
+                printf("Enter roll numbers (sorted in ascending order):\n");
+                for (int i = 0; i < n; i++) {
+                    scanf("%d", &roll[i]);
+                }
+                printf("Enter roll number to search: ");
+                scanf("%d", &key);
+
+                result = binarySearch(roll, n, key);
+                if (result != -1)
+                    printf("Roll number %d attended the training program (found at position %d).\n", key, result + 1);
+                else
+                    printf("Roll number %d did NOT attend the training program.\n", key);
+                break;
+
+            case 3:
+                printf("Exiting program...\n");
+                break;
+
+            default:
+                printf("Invalid choice! Please try again.\n");
+        }
+    } while (choice != 3);
+
+    return 0;
+}
+
+
+
+
+2.
+
+Sure 😊 Here’s a *simple and short C program* that stores students’ first-year percentages, sorts them using *Selection Sort* and *Bubble Sort, and then displays the **top five scores*.
+
+---
+
+### ✅ *C Program: Sort and Display Top 5 Scores*
+
+c
+#include <stdio.h>
+
+// Function for Selection Sort
+void selectionSort(float a[], int n) {
+    int i, j, min;
+    float temp;
+    for (i = 0; i < n - 1; i++) {
+        min = i;
+        for (j = i + 1; j < n; j++)
+            if (a[j] < a[min])
+                min = j;
+        temp = a[i];
+        a[i] = a[min];
+        a[min] = temp;
+    }
+}
+
+// Function for Bubble Sort
+void bubbleSort(float a[], int n) {
+    int i, j;
+    float temp;
+    for (i = 0; i < n - 1; i++)
+        for (j = 0; j < n - i - 1; j++)
+            if (a[j] > a[j + 1]) {
+                temp = a[j];
+                a[j] = a[j + 1];
+                a[j + 1] = temp;
+            }
+}
+
+// Function to display top 5 scores
+void displayTopFive(float a[], int n) {
+    int count = n < 5 ? n : 5;
+    printf("\nTop %d Scores:\n", count);
+    for (int i = n - 1; i >= n - count; i--)
+        printf("%.2f\n", a[i]);
+}
+
+int main() {
+    float per[50];
+    int n, choice, i;
+
+    printf("Enter number of students: ");
+    scanf("%d", &n);
+    printf("Enter percentages:\n");
+    for (i = 0; i < n; i++)
+        scanf("%f", &per[i]);
+
+    printf("\n1. Selection Sort\n2. Bubble Sort\nEnter your choice: ");
+    scanf("%d", &choice);
+
+    if (choice == 1)
+        selectionSort(per, n);
+    else
+        bubbleSort(per, n);
+
+    printf("\nPercentages in Ascending Order:\n");
+    for (i = 0; i < n; i++)
+        printf("%.2f ", per[i]);
+
+    displayTopFive(per, n);
+
+    return 0;
+}
+
+
+---
+
+### 🧠 *How It Works*
+
+1. User enters student percentages.
+2. User chooses *Selection Sort* or *Bubble Sort*.
+3. Program sorts percentages in *ascending order*.
+4. Then prints *top 5 scores* (highest percentages).
+
+---
+
+Would you like me to modify it to show *top 5 in descending order directly (without sorting ascending first)*?
+
+
+
+
+3.
+Sure 😊 Here’s a *short and simple C version* of your program that follows the same algorithms for *Selection Sort* and *Bubble Sort, and shows **top 5 scores* 👇
+
+---
+
+### ✅ *Short C Program*
+
+c
+#include <stdio.h>
+
+void selectionSort(float a[], int n) {
+    int i, j, min;
+    float t;
+    for (i = 0; i < n - 1; i++) {
+        min = i;
+        for (j = i + 1; j < n; j++)
+            if (a[j] < a[min]) min = j;
+        t = a[i]; a[i] = a[min]; a[min] = t;
+    }
+}
+
+void bubbleSort(float a[], int n) {
+    int i, j, s;
+    float t;
+    for (i = 0; i < n - 1; i++) {
+        s = 0;
+        for (j = 0; j < n - i - 1; j++)
+            if (a[j] > a[j + 1]) {
+                t = a[j]; a[j] = a[j + 1]; a[j + 1] = t;
+                s = 1;
+            }
+        if (!s) break;
+    }
+}
+
+void top5(float a[], int n) {
+    int c = n < 5 ? n : 5;
+    printf("\nTop %d Scores:\n", c);
+    for (int i = n - 1; i >= n - c; i--) printf("%.2f\n", a[i]);
+}
+
+int main() {
+    float a[50]; int n, i, ch;
+    printf("Enter number of students: "); scanf("%d", &n);
+    printf("Enter percentages: "); for (i = 0; i < n; i++) scanf("%f", &a[i]);
+    printf("1.Selection Sort\n2.Bubble Sort\nEnter choice: "); scanf("%d", &ch);
+    if (ch == 1) selectionSort(a, n); else bubbleSort(a, n);
+    printf("\nSorted Percentages:\n"); for (i = 0; i < n; i++) printf("%.2f ", a[i]);
+    top5(a, n);
+    return 0;
+}
+
+
+---
+
+### 🧠 *Explanation*
+
+* *Option 1:* Sorts using Selection Sort
+* *Option 2:* Sorts using Bubble Sort
+* Displays the *sorted list* and *top 5 scores (highest percentages)*
+
+Would you like an even *shorter version (single sort only)* for quick lab use?
+
+
+
+
+4.
+Excellent — you want a *C program* that demonstrates *hash table implementation* for storing client telephone details using *collision resolution* techniques (Linear Probing, Quadratic Probing, and Double Hashing), following the *given algorithm*.
+
+Let’s write it in a *simple, short, and clear way* 👇
+
+---
+
+### ✅ *C Program: Hash Table (Linear, Quadratic & Double Hashing)*
+
+c
+#include <stdio.h>
+#include <string.h>
+
+#define SIZE 10
+
+typedef struct {
+    char name[30];
+    long long phone;
+    int used; // 0 = empty, 1 = occupied
+} HashTable;
+
+HashTable table[SIZE];
+
+// ---------- Hash Functions ----------
+int hash1(long long key) {
+    return key % SIZE;
+}
+
+int hash2(long long key) {
+    return 7 - (key % 7); // for double hashing
+}
+
+// ---------- Linear Probing ----------
+void insertLinear(long long phone, char name[]) {
+    int index = hash1(phone);
+    for (int i = 0; i < SIZE; i++) {
+        int newIndex = (index + i) % SIZE;
+        if (!table[newIndex].used) {
+            table[newIndex].phone = phone;
+            strcpy(table[newIndex].name, name);
+            table[newIndex].used = 1;
+            return;
+        }
+    }
+    printf("Hash table full!\n");
+}
+
+// ---------- Quadratic Probing ----------
+void insertQuadratic(long long phone, char name[]) {
+    int index = hash1(phone);
+    for (int i = 0; i < SIZE; i++) {
+        int newIndex = (index + i * i) % SIZE;
+        if (!table[newIndex].used) {
+            table[newIndex].phone = phone;
+            strcpy(table[newIndex].name, name);
+            table[newIndex].used = 1;
+            return;
+        }
+    }
+    printf("Hash table full!\n");
+}
+
+// ---------- Double Hashing ----------
+void insertDouble(long long phone, char name[]) {
+    int index = hash1(phone);
+    int step = hash2(phone);
+    for (int i = 0; i < SIZE; i++) {
+        int newIndex = (index + i * step) % SIZE;
+        if (!table[newIndex].used) {
+            table[newIndex].phone = phone;
+            strcpy(table[newIndex].name, name);
+            table[newIndex].used = 1;
+            return;
+        }
+    }
+    printf("Hash table full!\n");
+}
+
+// ---------- Search ----------
+void search(long long phone) {
+    for (int i = 0; i < SIZE; i++) {
+        if (table[i].used && table[i].phone == phone) {
+            printf("Record Found: %s — %lld (at index %d)\n", table[i].name, table[i].phone, i);
+            return;
+        }
+    }
+    printf("Record not found!\n");
+}
+
+// ---------- Display ----------
+void display() {
+    printf("\nIndex\tName\t\tPhone\n");
+    for (int i = 0; i < SIZE; i++) {
+        if (table[i].used)
+            printf("%d\t%s\t\t%lld\n", i, table[i].name, table[i].phone);
+        else
+            printf("%d\t---\n", i);
+    }
+}
+
+// ---------- Main ----------
+int main() {
+    int ch;
+    long long phone;
+    char name[30];
+
+    printf("\n--- Hash Table Implementation ---\n");
+
+    do {
+        printf("\n1. Insert (Linear Probing)");
+        printf("\n2. Insert (Quadratic Probing)");
+        printf("\n3. Insert (Double Hashing)");
+        printf("\n4. Display");
+        printf("\n5. Search");
+        printf("\n6. Exit\nEnter choice: ");
+        scanf("%d", &ch);
+
+        switch (ch) {
+            case 1:
+                printf("Enter Name: ");
+                scanf("%s", name);
+                printf("Enter Phone Number: ");
+                scanf("%lld", &phone);
+                insertLinear(phone, name);
+                break;
+
+            case 2:
+                printf("Enter Name: ");
+                scanf("%s", name);
+                printf("Enter Phone Number: ");
+                scanf("%lld", &phone);
+                insertQuadratic(phone, name);
+                break;
+
+            case 3:
+                printf("Enter Name: ");
+                scanf("%s", name);
+                printf("Enter Phone Number: ");
+                scanf("%lld", &phone);
+                insertDouble(phone, name);
+                break;
+
+            case 4:
+                display();
+                break;
+
+            case 5:
+                printf("Enter Phone Number to Search: ");
+                scanf("%lld", &phone);
+                search(phone);
+                break;
+
+            case 6:
+                printf("Exiting...\n");
+                break;
+
+            default:
+                printf("Invalid choice!\n");
+        }
+    } while (ch != 6);
+
+    return 0;
+}
+
+
+---
+
+### 🧠 *How It Works (Step-by-Step as per Algorithm)*
+
+1. Create a hash table of fixed size (10 here).
+2. Define a *hash function* — hash1(key) = key % SIZE.
+3. Input client’s name and phone number.
+4. Insert using:
+
+   * *Linear probing* → next slot sequentially
+   * *Quadratic probing* → next slot at i² intervals
+   * *Double hashing* → next slot using another hash function
+5. Display all entries (index, name, phone).
+6. Search by phone number — displays result with minimal comparisons.
+
+---
+
+Would you like me to make a *shorter version* that includes only *one probing method (e.g., Linear Probing)* for simplicity (perfect for lab use)?
+
+
+
+5.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#define NAME_LEN 50
+typedef struct Node {
+int prn;
+char name[NAME_LEN];
+struct Node* next;
+} Node;
+// Function prototypes
+Node* createNode(int prn, const char* name);
+void addPresident(Node** head, int prn, const char* name);
+void addSecretary(Node** head, int prn, const char* name);
+void addMember(Node** head, int prn, const char* name);
+void deletePresident(Node** head);
+void deleteSecretary(Node** head);
+void deleteMember(Node** head, int prn);
+void displayMembers(Node* head);
+int countMembers(Node* head);
+
+Node* concatenate(Node* head1, Node* head2);
+// Create new node
+Node* createNode(int prn, const char* name) {
+Node* newNode = (Node*)malloc(sizeof(Node));
+newNode->prn = prn;
+strncpy(newNode->name, name, NAME_LEN);
+newNode->next = NULL;
+return newNode;
+}
+// Add President
+void addPresident(Node** head, int prn, const char* name) {
+Node* newNode = createNode(prn, name);
+newNode->next = *head;
+*head = newNode;
+}
+// Add Secretary
+void addSecretary(Node** head, int prn, const char* name) {
+Node* newNode = createNode(prn, name);
+if (*head == NULL) {
+*head = newNode;
+return;
+}
+Node* temp = *head;
+while (temp->next != NULL)
+temp = temp->next;
+temp->next = newNode;
+}
+// Add Member (in between President and Secretary)
+void addMember(Node** head, int prn, const char* name) {
+Node* newNode = createNode(prn, name);
+if (*head == NULL || (*head)->next == NULL) {
+printf("Add President and Secretary first.\n");
+return;
+}
+Node* temp = *head;
+while (temp->next->next != NULL)
+
+temp = temp->next;
+newNode->next = temp->next;
+temp->next = newNode;
+}
+// Delete President
+void deletePresident(Node** head) {
+if (*head == NULL) {
+printf("List is empty.\n");
+return;
+}
+Node* temp = *head;
+*head = (*head)->next;
+free(temp);
+}
+// Delete Secretary
+void deleteSecretary(Node** head) {
+if (*head == NULL || (*head)->next == NULL) {
+printf("Not enough members to delete Secretary.\n");
+return;
+}
+Node* temp = *head;
+while (temp->next->next != NULL)
+temp = temp->next;
+free(temp->next);
+temp->next = NULL;
+}
+// Delete Member by PRN
+void deleteMember(Node** head, int prn) {
+if (*head == NULL) {
+printf("List is empty.\n");
+return;
+}
+Node* temp = *head;
+Node* prev = NULL;
+// Cannot delete President or Secretary here
+
+if (temp->prn == prn) {
+printf("Use deletePresident() for President.\n");
+return;
+}
+while (temp != NULL && temp->prn != prn) {
+prev = temp;
+temp = temp->next;
+}
+if (temp == NULL || temp->next == NULL) {
+printf("Cannot delete Secretary or PRN not found.\n");
+return;
+}
+prev->next = temp->next;
+free(temp);
+}
+// Display Members
+void displayMembers(Node* head) {
+if (head == NULL) {
+printf("Club is empty.\n");
+return;
+}
+Node* temp = head;
+printf("\nClub Members:\n");
+while (temp != NULL) {
+printf("PRN: %d, Name: %s\n", temp->prn, temp->name);
+temp = temp->next;
+}
+}
+// Count Members
+int countMembers(Node* head) {
+int count = 0;
+Node* temp = head;
+while (temp != NULL) {
+count++;
+temp = temp->next;
+
+}
+return count;
+}
+// Concatenate two club lists
+Node* concatenate(Node* head1, Node* head2) {
+if (head1 == NULL) return head2;
+Node* temp = head1;
+while (temp->next != NULL)
+temp = temp->next;
+temp->next = head2;
+return head1;
+}
+// Main menu
+int main() {
+Node* club1 = NULL;
+Node* club2 = NULL;
+int choice, prn;
+char name[NAME_LEN];
+do {
+printf("\n--- Pinnacle Club Menu ---\n");
+printf("1. Add President\n2. Add Member\n3. Add Secretary\n");
+printf("4. Delete President\n5. Delete Member\n6. Delete Secretary\n");
+printf("7. Display Members\n8. Count Members\n");
+printf("9. Create second division and concatenate\n10. Exit\n");
+printf("Enter choice: ");
+scanf("%d", &choice);
+getchar(); // To clear buffer
+switch (choice) {
+case 1:
+printf("Enter PRN and Name for President: ");
+scanf("%d", &prn);
+getchar();
+fgets(name, NAME_LEN, stdin);
+name[strcspn(name, "\n")] = '\0';
+addPresident(&club1, prn, name);
+break;
+
+case 2:
+printf("Enter PRN and Name for Member: ");
+scanf("%d", &prn);
+getchar();
+fgets(name, NAME_LEN, stdin);
+name[strcspn(name, "\n")] = '\0';
+addMember(&club1, prn, name);
+break;
+case 3:
+printf("Enter PRN and Name for Secretary: ");
+scanf("%d", &prn);
+getchar();
+fgets(name, NAME_LEN, stdin);
+name[strcspn(name, "\n")] = '\0';
+addSecretary(&club1, prn, name);
+break;
+case 4:
+deletePresident(&club1);
+break;
+case 5:
+printf("Enter PRN to delete: ");
+scanf("%d", &prn);
+deleteMember(&club1, prn);
+break;
+case 6:
+deleteSecretary(&club1);
+break;
+case 7:
+displayMembers(club1);
+break;
+case 8:
+printf("Total Members: %d\n", countMembers(club1));
+break;
+case 9:
+// Create a second division (club2)
+printf("Creating second club (division) with 2 members...\n");
+addPresident(&club2, 201, "Div2_President");
+addMember(&club2, 202, "Div2_Member");
+addSecretary(&club2, 203, "Div2_Secretary");
+printf("Second club:\n");
+
+displayMembers(club2);
+// Concatenate
+club1 = concatenate(club1, club2);
+printf("After concatenation:\n");
+displayMembers(club1);
+break;
+case 10:
+printf("Exiting...\n");
+break;
+default:
+printf("Invalid choice.\n");
+}
+} while (choice != 10);
+return 0;
+}
+
+
+
+6.
+#include <stdio.h>
+#include <stdlib.h>
+#define ROWS 10
+#define SEATS 7
+// Node for seat
+typedef struct Seat {
+int seatNo; // seat number in row
+int isBooked; // 0 = free, 1 = booked
+struct Seat *prev, *next;
+} Seat;
+
+// Array of head pointers (one per row)
+Seat *rowHeads[ROWS];
+// Create linked list for one row
+Seat* createRow() {
+Seat *head = NULL, *temp = NULL, *newNode;
+for (int i = 1; i <= SEATS; i++) {
+newNode = (Seat*)malloc(sizeof(Seat));
+newNode->seatNo = i;
+newNode->isBooked = 0; // initially all free
+newNode->next = NULL;
+newNode->prev = temp;
+if (temp) temp->next = newNode;
+else head = newNode;
+temp = newNode;
+}
+return head;
+}
+// Initialize all rows
+void initTheater() {
+for (int i = 0; i < ROWS; i++) {
+rowHeads[i] = createRow();
+}
+}
+// Display seats with [O] free and [X] booked
+void displayHall() {
+printf("\n--- Cinemax Theater Seating Layout ---\n");
+printf("Legend: [O] Free [X] Booked\n\n");
+for (int i = 0; i < ROWS; i++) {
+Seat *temp = rowHeads[i];
+printf("Row %2d: ", i + 1);
+while (temp) {
+if (temp->isBooked == 0)
+printf("[O] ");
+else
+
+printf("[X] ");
+temp = temp->next;
+}
+printf("\n");
+}
+printf("\n");
+}
+// Book a seat
+void bookSeat(int row, int seatNo) {
+Seat *temp = rowHeads[row];
+while (temp && temp->seatNo != seatNo)
+temp = temp->next;
+if (!temp) {
+printf("Invalid seat number!\n");
+return;
+}
+if (temp->isBooked == 1) {
+printf("Seat already booked!\n");
+} else {
+temp->isBooked = 1;
+printf("Seat %d in Row %d booked successfully.\n", seatNo, row + 1);
+}
+}
+// Cancel a booking
+void cancelSeat(int row, int seatNo) {
+Seat *temp = rowHeads[row];
+while (temp && temp->seatNo != seatNo)
+temp = temp->next;
+if (!temp) {
+printf("Invalid seat number!\n");
+return;
+}
+if (temp->isBooked == 0) {
+printf("Seat is not booked!\n");
+
+} else {
+temp->isBooked = 0;
+printf("Booking of Seat %d in Row %d cancelled.\n", seatNo, row + 1);
+}
+}
+// Main menu
+int main() {
+int choice, row, seat;
+initTheater(); // create theater layout
+// Assume some random initial bookings
+bookSeat(0, 3);
+bookSeat(2, 5);
+bookSeat(5, 7);
+while (1) {
+printf("\n--- Cinemax Theater Booking System ---\n");
+printf("1. Show seating layout\n");
+printf("2. Book a seat\n");
+printf("3. Cancel booking\n");
+printf("4. Exit\n");
+printf("Enter choice: ");
+scanf("%d", &choice);
+switch (choice) {
+case 1:
+displayHall();
+break;
+case 2:
+printf("Enter row (1-10) and seat (1-7): ");
+scanf("%d %d", &row, &seat);
+if (row >= 1 && row <= ROWS)
+bookSeat(row - 1, seat);
+else
+printf("Invalid row!\n");
+break;
+case 3:
+printf("Enter row (1-10) and seat (1-7): ");
+
+scanf("%d %d", &row, &seat);
+if (row >= 1 && row <= ROWS)
+cancelSeat(row - 1, seat);
+else
+printf("Invalid row!\n");
+break;
+case 4:
+printf("Exiting...\n");
+return 0;
+default:
+printf("Invalid choice! Try again.\n");
+}
+}
+}
